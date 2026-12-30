@@ -1,0 +1,1043 @@
+/* ==========================================================================
+   KESTREL MOTORWORKS — Precision Workshop Single-Page Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--km-bg);
+  color: var(--km-ink);
+  font-family: var(--km-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--km-accent);
+  outline-offset: 2px;
+}
+
+.km-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--km-accent);
+  color: var(--km-accent-ink);
+  padding: 12px 18px;
+  font-weight: 600;
+  z-index: 999;
+}
+
+.km-skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.km-container {
+  width: 100%;
+  max-width: var(--km-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Top Bay Status Utility Strip --- */
+.km-status-bar {
+  background: var(--km-surface-alt);
+  border-bottom: 1px solid var(--km-border);
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--km-ink-muted);
+}
+
+.km-status-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 8px 0;
+}
+
+.km-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--km-status-ok);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* --- Sticky Structured Header --- */
+.km-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--km-surface);
+  border-bottom: 1px solid var(--km-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.km-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+}
+
+.km-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 2px;
+}
+
+.km-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--km-radius-sm);
+  background: var(--km-accent);
+  color: var(--km-accent-ink);
+  font-family: var(--km-font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.km-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.km-brand-name {
+  font-family: var(--km-font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.km-brand-sub {
+  font-family: var(--km-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--km-ink-muted);
+}
+
+.km-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.km-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: var(--km-radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--km-ink-muted);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.km-nav-link:hover {
+  background: var(--km-surface-alt);
+  color: var(--km-ink);
+}
+
+.km-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.km-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--km-surface-alt);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+}
+
+.km-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--km-ink-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.km-theme-btn[aria-pressed="true"] {
+  background: var(--km-surface);
+  color: var(--km-ink);
+  border-color: var(--km-border);
+}
+
+.km-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.km-dot-steel { background: #B84A24; }
+.km-dot-manual { background: #275A4C; }
+.km-dot-slate { background: #20262D; border: 1px solid #9DA6B1; }
+
+.km-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--km-border-strong);
+  border-radius: var(--km-radius-sm);
+  background: var(--km-surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.km-mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--km-border);
+  background: var(--km-surface);
+  padding: 16px 24px 20px;
+}
+
+.km-mobile-drawer.is-open {
+  display: block;
+}
+
+.km-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.km-mobile-nav .km-nav-link {
+  width: 100%;
+  border: 1px solid var(--km-border);
+  justify-content: space-between;
+}
+
+.km-mobile-themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.km-mobile-themes .km-theme-btn {
+  width: 100%;
+  border: 1px solid var(--km-border);
+  background: var(--km-surface-alt);
+}
+
+.km-mobile-themes .km-theme-btn[aria-pressed="true"] {
+  border-color: var(--km-accent);
+  background: var(--km-accent-soft);
+  color: var(--km-ink);
+}
+
+/* --- Asymmetric Technical Blueprint Hero (Zero Text Over Image) --- */
+.km-hero {
+  padding: 52px 0 64px;
+  border-bottom: 1px solid var(--km-border);
+}
+
+.km-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.km-eyebrow {
+  display: inline-block;
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--km-accent);
+  margin: 0 0 14px;
+}
+
+.km-hero-title {
+  font-family: var(--km-font-display);
+  font-size: clamp(44px, 5.4vw, 68px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.km-hero-lead {
+  font-size: 17px;
+  color: var(--km-ink-muted);
+  max-width: 50ch;
+  margin: 0 0 26px;
+}
+
+.km-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.km-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 22px;
+  border-radius: var(--km-radius-sm);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.km-btn-primary {
+  background: var(--km-accent);
+  color: var(--km-accent-ink);
+}
+
+.km-btn-primary:hover {
+  background: var(--km-accent-hover);
+}
+
+.km-btn-outline {
+  background: var(--km-surface);
+  color: var(--km-ink);
+  border-color: var(--km-border-strong);
+}
+
+.km-btn-outline:hover {
+  background: var(--km-surface-alt);
+}
+
+.km-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--km-border);
+}
+
+.km-spec-cell {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-sm);
+  padding: 12px 14px;
+}
+
+.km-spec-val {
+  display: block;
+  font-family: var(--km-font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--km-ink);
+}
+
+.km-spec-lbl {
+  display: block;
+  font-size: 12px;
+  color: var(--km-ink-muted);
+  margin-top: 2px;
+}
+
+.km-hero-frame {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 12px;
+  box-shadow: var(--km-shadow);
+}
+
+.km-photo-wrap {
+  overflow: hidden;
+  border-radius: var(--km-radius-sm);
+  background: var(--km-surface-alt);
+}
+
+.km-photo-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.km-photo-wrap:hover img {
+  transform: scale(1.02);
+}
+
+.km-frame-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 12px 4px 2px;
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  color: var(--km-ink-muted);
+}
+
+/* --- Shared Section Rhythm --- */
+.km-section {
+  padding: 68px 0;
+  border-bottom: 1px solid var(--km-border);
+}
+
+.km-section-alt {
+  background: var(--km-surface-alt);
+}
+
+.km-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 30px;
+}
+
+.km-section-title {
+  font-family: var(--km-font-display);
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.04;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.km-section-sub {
+  max-width: 52ch;
+  margin: 8px 0 0;
+  color: var(--km-ink-muted);
+}
+
+/* --- Section 1: Service Bay Ledger --- */
+.km-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.km-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: var(--km-radius-sm);
+  border: 1px solid var(--km-border-strong);
+  background: var(--km-surface);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.km-filter-btn[aria-pressed="true"] {
+  background: var(--km-accent);
+  color: var(--km-accent-ink);
+  border-color: var(--km-accent);
+}
+
+.km-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.km-ledger-card {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.km-ledger-card[hidden] {
+  display: none;
+}
+
+.km-ledger-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.km-bay-code {
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--km-accent);
+  letter-spacing: 0.06em;
+}
+
+.km-ledger-rate {
+  font-family: var(--km-font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.km-ledger-name {
+  font-family: var(--km-font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.km-ledger-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--km-ink-muted);
+}
+
+.km-ledger-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--km-border);
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  color: var(--km-ink-muted);
+}
+
+/* --- Section 2: Interactive Vehicle Service & Maintenance Estimator --- */
+.km-est-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.km-est-panel,
+.km-workorder {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 26px;
+  box-shadow: var(--km-shadow);
+}
+
+.km-est-group {
+  margin-bottom: 22px;
+}
+
+.km-est-group:last-child {
+  margin-bottom: 0;
+}
+
+.km-est-label {
+  display: block;
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--km-ink-muted);
+  margin-bottom: 10px;
+}
+
+.km-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.km-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: var(--km-radius-sm);
+  border: 1px solid var(--km-border-strong);
+  background: var(--km-bg);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.km-chip[aria-pressed="true"] {
+  background: var(--km-accent);
+  color: var(--km-accent-ink);
+  border-color: var(--km-accent);
+}
+
+.km-workorder {
+  position: sticky;
+  top: 88px;
+}
+
+.km-wo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--km-border);
+}
+
+.km-wo-kicker {
+  font-family: var(--km-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--km-accent);
+  margin: 0 0 4px;
+}
+
+.km-wo-title {
+  font-family: var(--km-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.km-wo-price {
+  font-family: var(--km-font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--km-accent);
+  white-space: nowrap;
+}
+
+.km-wo-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.km-wo-stat {
+  background: var(--km-bg);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-sm);
+  padding: 12px;
+}
+
+.km-wo-stat-lbl {
+  display: block;
+  font-family: var(--km-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--km-ink-muted);
+}
+
+.km-wo-stat-val {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.km-wo-checklist-title {
+  font-family: var(--km-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--km-ink-muted);
+  margin: 0 0 8px;
+}
+
+.km-wo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.km-wo-list li {
+  font-size: 14px;
+  padding: 8px 12px;
+  background: var(--km-bg);
+  border-left: 3px solid var(--km-accent);
+  border-radius: 0 var(--km-radius-sm) var(--km-radius-sm) 0;
+}
+
+.km-wo-cta {
+  width: 100%;
+}
+
+/* --- Section 3: Workshop Equipment & Bay Gallery --- */
+.km-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.km-gallery-card {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.km-gallery-body {
+  padding: 2px 4px 6px;
+}
+
+.km-gallery-title {
+  font-family: var(--km-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.km-gallery-copy {
+  font-size: 14px;
+  color: var(--km-ink-muted);
+  margin: 0;
+}
+
+/* --- Section 4: Master Technicians & Intake Process --- */
+.km-process-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.km-step-card {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 20px;
+}
+
+.km-step-num {
+  font-family: var(--km-font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--km-accent);
+}
+
+.km-step-title {
+  font-family: var(--km-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.km-step-copy {
+  margin: 0;
+  font-size: 14px;
+  color: var(--km-ink-muted);
+}
+
+.km-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.km-tech-card {
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.km-tech-role {
+  font-family: var(--km-font-mono);
+  font-size: 12px;
+  color: var(--km-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.km-tech-name {
+  font-family: var(--km-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 4px 0 8px;
+}
+
+.km-tech-bio {
+  margin: 0;
+  font-size: 14px;
+  color: var(--km-ink-muted);
+}
+
+/* --- Section 5: Bay Booking Form --- */
+.km-booking-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--km-surface);
+  border: 1px solid var(--km-border);
+  border-radius: var(--km-radius-md);
+  padding: 30px;
+  box-shadow: var(--km-shadow);
+}
+
+.km-carried-banner {
+  background: var(--km-accent-soft);
+  border: 1px solid var(--km-accent);
+  border-radius: var(--km-radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.km-carried-banner[hidden] {
+  display: none;
+}
+
+.km-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.km-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.km-field-full {
+  grid-column: 1 / -1;
+}
+
+.km-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.km-input,
+.km-select,
+.km-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--km-border-strong);
+  border-radius: var(--km-radius-sm);
+  background: var(--km-bg);
+  color: var(--km-ink);
+}
+
+.km-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.km-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.km-booking-status {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--km-radius-sm);
+  background: var(--km-status-bg);
+  color: var(--km-status-ok);
+  border: 1px solid var(--km-status-ok);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.km-booking-status[hidden] {
+  display: none;
+}
+
+/* --- Footer --- */
+.km-footer {
+  padding: 40px 0;
+  background: var(--km-surface);
+  font-size: 14px;
+  color: var(--km-ink-muted);
+}
+
+.km-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.km-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.km-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+.km-footer-links a:hover {
+  color: var(--km-ink);
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 980px) {
+  .km-nav,
+  .km-header-controls .km-theme-switch {
+    display: none;
+  }
+
+  .km-menu-btn {
+    display: inline-flex;
+  }
+
+  .km-hero-grid,
+  .km-est-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .km-workorder {
+    position: static;
+  }
+
+  .km-gallery-grid,
+  .km-process-row,
+  .km-tech-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .km-container {
+    padding: 0 16px;
+  }
+
+  .km-hero {
+    padding: 32px 0 44px;
+  }
+
+  .km-section {
+    padding: 48px 0;
+  }
+
+  .km-spec-strip,
+  .km-ledger-grid,
+  .km-form-grid,
+  .km-slot-grid,
+  .km-wo-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .km-hero-actions {
+    flex-direction: column;
+  }
+
+  .km-hero-actions .km-btn {
+    width: 100%;
+  }
+
+  .km-est-panel,
+  .km-workorder,
+  .km-booking-wrap {
+    padding: 20px 16px;
+  }
+
+  .km-wo-head {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,64 @@
+/* ==========================================================================
+   KESTREL MOTORWORKS — Design Tokens & 3 Persistent Workshop Themes
+   ========================================================================== */
+
+:root,
+[data-theme="shop-steel"] {
+  --km-bg: #F4F5F6;
+  --km-surface: #FFFFFF;
+  --km-surface-alt: #EAECEF;
+  --km-ink: #171B20;
+  --km-ink-muted: #505862;
+  --km-border: #D4D9DF;
+  --km-border-strong: #9DA6B1;
+  --km-accent: #B84A24;
+  --km-accent-hover: #963919;
+  --km-accent-soft: #F7E8E2;
+  --km-accent-ink: #FFFFFF;
+  --km-status-ok: #1E6B4B;
+  --km-status-bg: #E6F4EC;
+  --km-shadow: 0 10px 28px rgba(23, 27, 32, 0.06);
+
+  --km-font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, -apple-system, sans-serif;
+  --km-font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --km-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --km-radius-sm: 4px;
+  --km-radius-md: 8px;
+  --km-radius-lg: 12px;
+  --km-container: 1180px;
+}
+
+[data-theme="parchment-manual"] {
+  --km-bg: #F5F1E8;
+  --km-surface: #FDFBF6;
+  --km-surface-alt: #EAE3D5;
+  --km-ink: #1F1E1A;
+  --km-ink-muted: #59554A;
+  --km-border: #D8CFC0;
+  --km-border-strong: #9E9482;
+  --km-accent: #275A4C;
+  --km-accent-hover: #1C4539;
+  --km-accent-soft: #E3EFEA;
+  --km-accent-ink: #FFFFFF;
+  --km-status-ok: #275A4C;
+  --km-status-bg: #E3EFEA;
+  --km-shadow: 0 10px 28px rgba(31, 30, 26, 0.06);
+}
+
+[data-theme="garage-slate"] {
+  --km-bg: #14171A;
+  --km-surface: #1D2126;
+  --km-surface-alt: #252A31;
+  --km-ink: #EEF1F4;
+  --km-ink-muted: #A6B0BC;
+  --km-border: #313841;
+  --km-border-strong: #535E6B;
+  --km-accent: #E07A48;
+  --km-accent-hover: #EC8E5F;
+  --km-accent-soft: #31231C;
+  --km-accent-ink: #14171A;
+  --km-status-ok: #6AD29E;
+  --km-status-bg: #1A2F26;
+  --km-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
